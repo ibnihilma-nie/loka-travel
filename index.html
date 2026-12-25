@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f1f1ee">
+  <meta name="description" content="Jelajahi Raja Ampat, Bali, dan Borobudur bersama LOKA. Pilih destinasi dan susun rencana perjalanan harianmu sendiri.">
+  <title>LOKA — Jelajah Nusantara</title>
+  <link rel="icon" type="image/svg+xml" href="assets/loka.svg">
+  <link rel="preload" href="assets/raja-ampat.webp" as="image">
+  <link rel="preload" href="assets/manrope-700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="destinations.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12q1 0 1 1v17l-7-4.5L5 21V4q0-1 1-1Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="m16.7 7.3-3.1 6.3-6.3 3.1 3.1-6.3Z"/><path d="m10.4 10.4 3.2 3.2"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M3 10h18M7 3v4M17 3v4m-9 7h2m4 0h2m-8 3.5h2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M9 12h6m-6 5h5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M2 5.5 9 3l6 2.5L22 3v15.5L15 21l-6-2.5L2 21ZM9 3v15.5m6-13V21"/></symbol>
+  </svg>
+  <a href="#konten" class="skip">Langsung ke konten</a>
+  <header class="topbar">
+    <a href="#beranda" class="brand" aria-label="LOKA, beranda"><img src="assets/loka.svg" width="42" height="42" alt=""></a>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#beranda" data-view="beranda">Beranda</a>
+      <a href="#destinasi" data-view="destinasi">Destinasi</a>
+      <a href="#rencana" data-view="rencana">Rencana Perjalanan</a>
+    </nav>
+    <div class="utilities">
+      <button id="sound" type="button" aria-pressed="false" aria-label="Putar musik latar">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">Suara mati</span>
+      </button>
+      <span class="divide"></span>
+      <a class="saved" href="#tersimpan" data-view="tersimpan" aria-label="Tersimpan"><svg class="icon"><use href="#bookmark"/></svg><span>Tersimpan</span></a>
+      <button id="menu-button" aria-label="Buka menu" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <audio id="music" src="assets/loka.mp3" loop preload="none"></audio>
+  <main id="konten" tabindex="-1">
+    <section class="home" id="beranda" aria-label="Jelajah Nusantara">
+      <svg class="contours" viewBox="0 0 1440 960" preserveAspectRatio="none" aria-hidden="true">
+        <g id="curves"></g>
+      </svg>
+      <div class="hero">
+        <h1 class="word" aria-label="LOKA">
+          <svg class="lo" viewBox="0 0 170 104" aria-hidden="true">
+            <path d="M0 2h27v77h43v23H0Z"/>
+            <path fill-rule="evenodd" d="M119 0C88 0 68 21 68 52s20 52 51 52 51-21 51-52S150 0 119 0Zm0 23c15.5 0 23 12.2 23 29s-7.5 29-23 29-23-12.2-23-29 7.5-29 23-29Z"/>
+          </svg>
+          <svg class="ka" viewBox="0 0 192 104" aria-hidden="true">
+            <path d="M0 2h27v41L60 2h32L53 48l40 54H60L35 66l-8 9v27H0Z"/>
+            <path fill-rule="evenodd" d="M123 2h33l36 100h-29l-5.6-18.2h-36L115.5 102H87L123 2Zm16.4 23-11.6 38h23.1Z"/>
+          </svg>
+        </h1>
+        <div class="portal" role="group" aria-roledescription="karusel" aria-label="Panorama destinasi">
+          <a class="view" id="open-scene" href="#destinasi/raja-ampat" aria-label="Jelajahi Raja Ampat">
+            <div id="pictures">
+              <div class="scene active" data-id="raja-ampat">
+                <img src="assets/raja-ampat.webp" alt="Ilustrasi gugusan karst Raja Ampat dan laguna biru di atas awan" draggable="false" fetchpriority="high">
+              </div>
+            </div>
+          </a>
+          <button class="slide previous" aria-label="Destinasi sebelumnya"><svg class="icon"><use href="#left"/></svg></button>
+          <button class="slide next" aria-label="Destinasi berikutnya"><svg class="icon"><use href="#right"/></svg></button>
+        </div>
+        <div class="caption">
+          <a href="#destinasi/raja-ampat" id="location" aria-live="polite" aria-atomic="true"><svg class="icon"><use href="#pin"/></svg><span>Raja Ampat, Papua Barat Daya</span></a>
+        </div>
+      </div>
+      <div class="home-foot">
+        <p>Jelajahi Nusantara, dari laut Raja Ampat hingga perbukitan Magelang. Susun rencana perjalananmu bersama LOKA.</p>
+        <span class="rule" aria-hidden="true"></span>
+        <a class="primary" id="start" href="#destinasi/raja-ampat"><svg class="icon"><use href="#compass"/></svg>Mulai Jelajah</a>
+      </div>
+    </section>
+    <section class="page" id="destinasi" aria-label="Destinasi"></section>
+    <section class="page" id="rencana" aria-label="Rencana perjalanan" hidden></section>
+    <section class="page" id="tersimpan" aria-label="Tersimpan" hidden></section>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Hapus rencana?</h2><p></p>
+    <form method="dialog"><button class="secondary" value="cancel">Batal</button><button class="primary" value="ok">Hapus</button></form>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
