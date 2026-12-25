@@ -5,10 +5,14 @@ const icon = id => '<svg class="icon" aria-hidden="true"><use href="#' + id + '"
 const esc = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const routeFor = id => '#destinasi/' + id;
 const getPlace = id => destinations.find(d => d.id === id);
-const imageOf = d => '<img src="assets/' + d.id + '.webp" alt="' + d.alt + '" draggable="false">';
+const dims = id => id === 'raja-ampat' ? [1816, 866] : [1774, 887];
+const imageOf = (d, opts = '') => {
+  const [w, h] = dims(d.id);
+  return '<img src="assets/' + d.id + '.webp" width="' + w + '" height="' + h + '" alt="' + esc(d.alt) + '" draggable="false" decoding="async"' + opts + '>';
+};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const key = 'loka.trips.v1';
-let saved = new Set(), trips = {}, current = 0, route = '', draft, toastTimer;
+let saved = new Set(), trips = {}, current = 0, route = '', draft, toastTimer, locationAnim;
 let memoryOnly = false;
 try {
   const state = JSON.parse(localStorage.getItem(key) || '{}');
@@ -48,6 +52,7 @@ function contours() {
     const bend = 57*Math.sin(i*.83);
     line.setAttribute('d',`M ${x+440} -110 C ${x+245+bend} 292 ${x-42+bend} 270 ${x-71} 584 S ${x-128} 870 ${x-181} 1100`);
     line.setAttribute('opacity',String(.58+.29*Math.cos(i*1.43)));
+    line.setAttribute('vector-effect','non-scaling-stroke');
     group.append(line);
   }
 }
@@ -93,7 +98,7 @@ function flow(time) {
     const t=(time*.001*p.vel+p.phase)%1;
     const y=p.y+p.length*t*t;
     ctx.globalAlpha=.29*Math.sin(t*Math.PI);
-    ctx.fillRect(p.x+Math.sin(15*t+p.phase*7)*1.5,y,p.size,1+p.length*.15*t);
+    ctx.fillRect(p.x+Math.sin(15*t+p.phase*7)*1.5*(water.width/Math.max(portal.clientWidth,1)),y,p.size,1+p.length*.15*t);
   }
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resetWater()}).observe(portal);
@@ -105,9 +110,12 @@ function showPlace(index) {
   const d=destinations[current];
   scenes.forEach((scene,i)=>scene.classList.toggle('active',i===current));
   ['#location','#open-scene','#start'].forEach(s => $(s).href=routeFor(d.id));
-  $('#open-scene').setAttribute('aria-label','Jelajahi '+d.name);
+  $('#open-scene').setAttribute('aria-label','Jelajahi '+d.name+' ('+(current+1)+' dari '+destinations.length+')');
   $('#location span').textContent=d.name+', '+d.region;
-  if (!reduced.matches) $('#location').animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:440});
+  if (!reduced.matches) {
+    locationAnim?.cancel();
+    locationAnim = $('#location').animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:440,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
   resetWater();
 }
 $('.next').onclick=()=>showPlace(current+1);
@@ -168,7 +176,7 @@ $('.skip').onclick=e=>{
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('.menu-open')){menu(false);$('#menu-button').focus()}
-  if(route==='beranda'&&!$('.menu-open')&&window.scrollY<portal.offsetHeight && !e.altKey&&!e.metaKey&&!e.ctrlKey) {
+  if(route==='beranda'&&!$('.menu-open')&&window.scrollY<portal.offsetHeight && !e.altKey&&!e.metaKey&&!e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
     if(e.key==='ArrowLeft')showPlace(current-1);
     if(e.key==='ArrowRight')showPlace(current+1);
   }
@@ -184,21 +192,22 @@ function listOfPlaces(items) {
     </article>`).join('');
 }
 function catalog(){
+  const tag=route==='beranda'?'h2':'h1';
   $('#destinasi').innerHTML=`
-    <div class="line-title"><h2>Destinasi</h2></div>
+    <div class="line-title"><${tag}>Destinasi</${tag}></div>
     <div class="list">${listOfPlaces(destinations)}</div>
   `;
 }
 function detail(d){
   $('#destinasi').innerHTML=`
-    <a class="back" href="#destinasi">Semua destinasi</a>
+    <a class="back" href="#destinasi">${icon('left')}Semua destinasi</a>
     <div class="feature">
       <div>
-        <h2>${d.name}</h2>
+        <h1>${d.name}</h1>
         <p class="lead">${d.intro}</p>
         <div class="actions"><a class="primary" href="#rencana/${d.id}">${icon('calendar')}Susun perjalanan</a>${savedButton(d)}</div>
       </div>
-      <figure>${imageOf(d)}<figcaption>Ilustrasi fantasi &middot; ${d.name}, ${d.region}</figcaption></figure>
+      <figure>${imageOf(d,' fetchpriority="high"')}<figcaption>Ilustrasi fantasi &middot; ${d.name}, ${d.region}</figcaption></figure>
     </div>
     <div class="story">
       <div><h3>Menjelajahi ${d.name}</h3><p>${d.access}</p><a class="info-link" href="${d.source}" target="_blank" rel="noopener noreferrer">Panduan Indonesia Travel</a></div>
@@ -210,7 +219,7 @@ function listSaved(){
   const plans=destinations.filter(d=>trips[d.id]);
   const places=destinations.filter(d=>saved.has(d.id));
   $('#tersimpan').innerHTML=`
-    <h2>Tersimpan</h2>
+    <h1>Tersimpan</h1>
     <p class="lead">Rencana dan destinasi favoritmu tersimpan di peramban ini.</p>
     <div class="saved-section"><h3>Rencana perjalanan</h3>
     ${plans.length?plans.map(d=>`<article class="saved-trip">
@@ -255,7 +264,7 @@ function plan(d){
   draft=scratch[d.id];
   const same=JSON.stringify(trips[d.id])===JSON.stringify(draft);
   $('#rencana').innerHTML=`
-    <h2>Rencana perjalanan</h2>
+    <h1>Rencana perjalanan</h1>
     <div class="planner">
       <div class="options">
         <figure>${imageOf(d)}</figure>
@@ -346,6 +355,9 @@ function render(initial=false){
     if(previous==='rencana'&&route==='rencana')$('#destination').focus({preventScroll:true});
     else $('#konten').focus({preventScroll:true});
     if(!reduced.matches && route!=='beranda')$('#'+route).animate([{opacity:.3,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'});
+  } else if(route!=='beranda') {
+    window.scrollTo({top:0,behavior:'instant'});
+    requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
   }
   resetWater();
 }
