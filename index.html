@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f1f1ee">
   <meta name="description" content="Jelajahi Raja Ampat, Bali, dan Borobudur bersama LOKA. Pilih destinasi dan susun rencana perjalanan harianmu sendiri.">
+  <meta property="og:title" content="LOKA — Jelajah Nusantara">
+  <meta property="og:description" content="Jelajahi Raja Ampat, Bali, dan Borobudur bersama LOKA. Pilih destinasi dan susun rencana perjalanan harianmu sendiri.">
+  <meta property="og:type" content="website">
   <title>LOKA — Jelajah Nusantara</title>
   <link rel="icon" type="image/svg+xml" href="assets/loka.svg">
-  <link rel="preload" href="assets/raja-ampat.webp" as="image">
+  <link rel="preload" href="assets/raja-ampat.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/manrope-400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/manrope-700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="destinations.js" defer></script>
@@ -43,8 +47,8 @@
         <span id="sound-label">Suara mati</span>
       </button>
       <span class="divide"></span>
-      <a class="saved" href="#tersimpan" data-view="tersimpan" aria-label="Tersimpan"><svg class="icon"><use href="#bookmark"/></svg><span>Tersimpan</span></a>
-      <button id="menu-button" aria-label="Buka menu" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
+      <a class="saved" href="#tersimpan" data-view="tersimpan" aria-label="Tersimpan"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg><span>Tersimpan</span></a>
+      <button id="menu-button" type="button" aria-label="Buka menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
   </header>
   <audio id="music" src="assets/loka.mp3" loop preload="none"></audio>
@@ -65,24 +69,24 @@
           </svg>
         </h1>
         <div class="portal" role="group" aria-roledescription="karusel" aria-label="Panorama destinasi">
-          <a class="view" id="open-scene" href="#destinasi/raja-ampat" aria-label="Jelajahi Raja Ampat">
+          <a class="view" id="open-scene" href="#destinasi/raja-ampat" aria-label="Jelajahi Raja Ampat (1 dari 3)">
             <div id="pictures">
               <div class="scene active" data-id="raja-ampat">
-                <img src="assets/raja-ampat.webp" alt="Ilustrasi gugusan karst Raja Ampat dan laguna biru di atas awan" draggable="false" fetchpriority="high">
+                <img src="assets/raja-ampat.webp" width="1816" height="866" alt="Ilustrasi gugusan karst Raja Ampat dan laguna biru di atas awan" draggable="false" fetchpriority="high">
               </div>
             </div>
           </a>
-          <button class="slide previous" aria-label="Destinasi sebelumnya"><svg class="icon"><use href="#left"/></svg></button>
-          <button class="slide next" aria-label="Destinasi berikutnya"><svg class="icon"><use href="#right"/></svg></button>
+          <button type="button" class="slide previous" aria-label="Destinasi sebelumnya"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button>
+          <button type="button" class="slide next" aria-label="Destinasi berikutnya"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
         </div>
         <div class="caption">
-          <a href="#destinasi/raja-ampat" id="location" aria-live="polite" aria-atomic="true"><svg class="icon"><use href="#pin"/></svg><span>Raja Ampat, Papua Barat Daya</span></a>
+          <a href="#destinasi/raja-ampat" id="location" aria-live="polite" aria-atomic="true"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span>Raja Ampat, Papua Barat Daya</span></a>
         </div>
       </div>
       <div class="home-foot">
         <p>Jelajahi Nusantara, dari laut Raja Ampat hingga perbukitan Magelang. Susun rencana perjalananmu bersama LOKA.</p>
         <span class="rule" aria-hidden="true"></span>
-        <a class="primary" id="start" href="#destinasi/raja-ampat"><svg class="icon"><use href="#compass"/></svg>Mulai Jelajah</a>
+        <a class="primary" id="start" href="#destinasi/raja-ampat"><svg class="icon" aria-hidden="true"><use href="#compass"/></svg>Mulai Jelajah</a>
       </div>
     </section>
     <section class="page" id="destinasi" aria-label="Destinasi"></section>
